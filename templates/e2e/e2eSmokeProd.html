@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}E2E Smoke Prod{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <span class="current">E2E Smoke Prod</span>
+  </nav>
+
+  <!-- Flashcard card: list of all E2E Smoke Prod dashboards -->
+  <div class="fc-card">
+    <span class="fc-arrow">›</span>
+    <div class="fc-title">
+      <span class="fc-title-text">E2E Smoke Prod</span>
+    </div>
+
+    <!-- Submenu links: each goes to a specific device dashboard -->
+    <ul class="fc-submenu">
+      <li><a href="{{ url_for('gen5') }}">Gen5</a></li>
+      <li><a href="{{ url_for('single_thermostat') }}">Single Thermostat</a></li>
+      <li><a href="{{ url_for('triton') }}">Triton</a></li>
+      <li><a href="{{ url_for('gladiator') }}">Gladiator</a></li>
+      <li><a href="{{ url_for('ikonic') }}">Ikonic</a></li>
+      <li><a href="{{ url_for('yellowstone') }}">Yellowstone</a></li>
+      <li><a href="{{ url_for('zone_thermostat') }}">Zone Thermostat</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

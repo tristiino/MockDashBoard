@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Blue Sif · Modular Control Boards · Dashboard{% endblock %}
+
+{% block content %}
+{# -----------------------------------------------------------------------------
+   Blue Sif Page
+   Purpose: Display manual test pass % by release.
+   NOTE (MOCK DATA): The table rows below are static placeholders. When real APIs
+   are ready, replace the table body population with JS that calls your backend
+   and renders rows dynamically (see page_scripts at bottom).
+----------------------------------------------------------------------------- #}
+<div class="container">
+  <!-- Breadcrumbs (same classes as YellowStone) -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('modular_boards') }}">Modular Control Boards</a>
+    <span>/</span>
+    <span class="current">Blue Sif</span>
+  </nav>
+
+  <!-- Reusable page header -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <h2 class="section-title">Blue Sif – Manual Test Pass % (by Release)</h2>
+
+  <!-- Two-column layout:
+       LEFT  = table (currently MOCK)
+       RIGHT = chart (fed by page JS via Chart.js) -->
+  <section class="grid-2">
+    <!-- LEFT: Tables (kept in a .stack container for consistency) -->
+    <div class="stack">
+      <div class="card">
+        <h2 class="card-title">Manual Test Results</h2>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Release ID</th>
+              <th>Manual Test Pass %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- MOCK DATA: static rows for visual layout only.
+                 TODO (REAL API): replace with dynamic rows created by JS from /api data. -->
+            <tr>
+              <td>RH-REMM-00-07-05</td>
+              <td class="status-pass">93.02</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-04</td>
+              <td class="status-pass">94.15</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-03</td>
+              <td class="status-pass">92.31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: Chart area. The page JS (bluesif.js) should select #jenkinsChart
+         and render a line chart from either mock or real API data. -->
+    <div class="card">
+      <h2 class="card-title">Blue Sif — Pass % Across Releases</h2>
+      <canvas id="jenkinsChart" height="320"></canvas>
+    </div>
+  </section>
+</div>
+
+<!-- This page uses global CSS (main.css) for layout and utilities.
+     The small helper here only spaces stacked cards. -->
+<style>.stack{display:grid;gap:16px}</style>
+{% endblock %}
+
+{% block vendor_scripts %}
+  {# Vendor libs used by this page’s chart. Keep versions consistent across pages. #}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  {# Shared config + API helper. config.js sets window.__API_BASE__ etc. #}
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  {# Page-specific wiring.
+     TODO (REAL API): Ensure bluesif.js fetches real data from backend endpoints
+     (e.g., /api/bluesif/jenkins/trend or a dedicated summary endpoint) and
+     populates the table and chart. #}
+  <script src="{{ url_for('static', filename='js/pages/bluesif.js') }}" defer></script>
+{% endblock %}

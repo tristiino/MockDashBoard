@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Friedrich · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('apps') }}">Apps</a>
+    <span>/</span>
+    <span class="current">Friedrich</span>
+  </nav>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <h2 class="section-title">Friedrich</h2>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       JAMA SECTION: static (mock) table + chart canvas
+       [REAL API - TODO]: frontend JS (friedrich.js) should replace table rows
+       using /friedrich/jama/table and draw the line chart from /friedrich/jama/trend.
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <article class="card">
+      <h2 class="card-title">Jama — Release Summary</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Release ID</th>
+            <th>iOS (Jama)</th>
+            <th>Android (Jama)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK ROWS — replaced by JS once Jama integration is live #}
+          <tr>
+            <td>1.2.2850</td>
+            <td class="status-na">N/A</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/654442/testRuns?projectId=276" target="_blank" rel="noopener">87.91%</a>
+            </td>
+          </tr>
+          <tr>
+            <td>1.2.2806</td>
+            <td class="status-na">N/A</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/648278/testRuns?projectId=276" target="_blank" rel="noopener">89.35%</a>
+            </td>
+          </tr>
+          <tr>
+            <td>1.2</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/644805/testRuns?projectId=276" target="_blank" rel="noopener">95.88%</a>
+            </td>
+            <td class="status-na">N/A</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">JAMA Pass % (Line)</h2>
+      <!-- Canvas for Chart.js; friedrich.js expects id="jamaChart" -->
+      <canvas id="jamaChart" height="260"></canvas>
+    </article>
+  </section>
+
+  <h2 class="section-title">Jenkins Builds</h2>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       JENKINS SECTION: static (mock) table + chart canvas
+       [REAL API - TODO]: friedrich.js should populate the table from
+       /friedrich/jenkins/table and draw the trend from /friedrich/jenkins/trend.
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <article class="card">
+      <h2 class="card-title">Recent Runs</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Last Updated</th>
+            <th>Android Pass %</th>
+            <th>iOS Pass %</th>
+            <th>Link</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK ROWS — replaced by JS once Jenkins integration is live #}
+          <tr>
+            <td>2025-09-14</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Friedrich/job/Friedrich_Regression_iOS/2/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Friedrich/job/Friedrich_Regression_iOS/2/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-13</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Friedrich/job/Friedrich_Regression_iOS/1/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Friedrich/job/Friedrich_Regression_iOS/1/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-12</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_iOS/16/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_iOS/16/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-12</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_Android/10/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_Android/10/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-11</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_iOS/15/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Friedrich/job/Friedrich_Smoke_iOS/15/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">Jenkins Pass % over Time</h2>
+      <!-- Canvas for Chart.js; friedrich.js expects id="jenkinsChart" -->
+      <canvas id="jenkinsChart" height="260"></canvas>
+    </article>
+  </section>
+</div>
+
+<!-- Vendor scripts (Chart.js + time adapters) for this page -->
+<script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!-- Chart.js + time adapters (shared include for chart pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!-- Shared config + API helper -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!-- Page-specific wiring (fetches JAMA/Jenkins data and draws charts) -->
+  <script src="{{ url_for('static', filename='js/pages/friedrich.js') }}" defer></script>
+{% endblock %}

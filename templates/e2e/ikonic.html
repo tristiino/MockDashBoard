@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Ikonic · E2E Smoke Prod · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('e2e') }}">E2E Smoke Prod</a>
+    <span>/</span>
+    <span class="current">Ikonic</span>
+  </nav>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <h2 class="section-title">Ikonic – Android &amp; iOS Test Results</h2>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       LAYOUT: two-column grid
+       LEFT  → two stacked cards with static (mock) tables
+       RIGHT → single combined Jenkins trend chart
+       [REAL API - TODO]: ikonic.js should fetch /ikonic/jenkins/trend
+       and render the line chart into #jenkinsChart.
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <!-- LEFT: stack two cards (Android + iOS tables) -->
+    <div class="stack">
+      <div class="card">
+        <h2 class="card-title">Android Test Results</h2>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Last Updated</th>
+              <th>Pass %</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {# MOCK ROWS — replaced by JS once Jenkins integration is wired #}
+            <tr>
+              <td>2025-09-09</td>
+              <td class="status-pass">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/Android/job/ikonic/172/allure" target="_blank" rel="noopener">93.94%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/Android/job/ikonic/172/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2025-09-08</td>
+              <td class="status-warn">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/Android/job/ikonic/171/allure" target="_blank" rel="noopener">84.85%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/Android/job/ikonic/171/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2025-09-08</td>
+              <td class="status-pass">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/Android/job/ikonic/170/allure" target="_blank" rel="noopener">93.94%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/Android/job/ikonic/170/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2025-09-07</td>
+              <td class="status-warn">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/Android/job/ikonic/169/allure" target="_blank" rel="noopener">72.73%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/Android/job/ikonic/169/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2025-09-07</td>
+              <td class="status-fail">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/Android/job/ikonic/168/allure" target="_blank" rel="noopener">60.61%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/Android/job/ikonic/168/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">iOS Test Results</h2>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Last Updated</th>
+              <th>Pass %</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {# MOCK ROWS — replaced by JS once Jenkins integration is wired #}
+            <tr>
+              <td>2025-09-10</td>
+              <td class="status-warn">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/iOS/job/ikonic/80/allure" target="_blank" rel="noopener">80.43%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/iOS/job/ikonic/80/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2025-09-09</td>
+              <td class="status-warn">
+                <a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Devices/job/iOS/job/ikonic/79/allure" target="_blank" rel="noopener">84.78%</a>
+              </td>
+              <td>
+                <a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Devices/job/iOS/job/ikonic/79/index.html" target="_blank" rel="noopener">View Report</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: single combined chart card -->
+    <div class="card">
+      <h2 class="card-title">Ikonic — iOS vs Android Pass % Over Time</h2>
+      <!-- Canvas for Chart.js; ikonic.js expects id="jenkinsChart" -->
+      <canvas id="jenkinsChart" height="320"></canvas>
+    </div>
+  </section>
+</div>
+
+<!-- Tiny helper (layout only); all other styles come from main.css -->
+<style>
+  .stack { display: grid; gap: 16px; }
+</style>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!-- Chart.js + time adapters (shared include for chart pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!-- Shared config + API helper -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!-- Page-specific logic: fetches Jenkins trend and draws combined chart -->
+  <script src="{{ url_for('static', filename='js/pages/ikonic.js') }}" defer></script>
+{% endblock %}

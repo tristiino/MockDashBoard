@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Apps{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <span class="current">Apps</span>
+  </nav>
+
+  <!-- Flashcard-style card for Apps list -->
+  <div class="fc-card">
+    <span class="fc-arrow">›</span>
+    <div class="fc-title">
+      <span class="fc-title-text">Apps</span>
+    </div>
+
+    <!-- Submenu: links to individual app dashboards -->
+    <ul class="fc-submenu">
+      <li><a href="{{ url_for('econet') }}">EcoNet</a></li>
+      <li><a href="{{ url_for('contractor') }}">Contractor</a></li>
+      <li><a href="{{ url_for('friedrich') }}">Friedrich</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

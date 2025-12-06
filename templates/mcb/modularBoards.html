@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Modular Control Boards{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumbs: keep structure consistent across pages; styles come from main.css -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <span class="current">Modular Control Boards</span>
+  </nav>
+
+  <!-- Flashcard-style navigation card -->
+  <div class="fc-card">
+    <span class="fc-arrow">›</span>
+    <div class="fc-title">
+      <span class="fc-title-text">Modular Control Boards</span>
+    </div>
+    <ul class="fc-submenu">
+      <li><a href="{{ url_for('tromso') }}">Tromso</a></li>
+      <li><a href="{{ url_for('bluesif') }}">Blue Sif</a></li>
+      <li><a href="{{ url_for('gota') }}">Gota</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

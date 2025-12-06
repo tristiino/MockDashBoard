@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}TVM · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumbs (same component/classes as Contractor) -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <span class="current">TVM</span>
+  </nav>
+
+  <!-- Header and page title (same markup as Contractor) -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <h2 class="section-title">TVM</h2>
+
+  <!-- Top row: Summary table + chart (same grid + card pattern) -->
+  <section class="grid-2">
+    <div class="card">
+      <h2 class="card-title">TVM — Release Summary</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Release ID</th>
+            <th>Manual Test Pass %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>11.2.0</td>
+            <td class="status-pass">89.15%</td>
+          </tr>
+          <tr>
+            <td>10.5</td>
+            <td class="status-pass">90.08%</td>
+          </tr>
+          <tr>
+            <td>10.4</td>
+            <td class="status-pass">88.84%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">TVM — Manual Pass %</h2>
+      <!-- match Contractor: explicit canvas height for consistent layout -->
+      <canvas id="jenkinsChart" height="320"></canvas>
+    </div>
+  </section>
+</div>
+
+<!-- Same script placement/versioning style as Contractor -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+{% endblock %}
+
+{% block vendor_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pages/tvm.js') }}" defer></script>
+{% endblock %}

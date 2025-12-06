@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Contractor · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('apps') }}">Apps</a>
+    <span>/</span>
+    <span class="current">Contractor</span>
+  </nav>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <h2 class="section-title">Contractor</h2>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       TOP ROW: JAMA Release Summary table + JAMA trend chart
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Jama — Release Summary</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Release ID</th>
+            <th>iOS (Jama)</th>
+            <th>Android (Jama)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK DATA — replace once Jama API integration is wired up #}
+          <tr>
+            <td>3.15</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/.../588165" target="_blank" rel="noopener">92.49%</a>
+            </td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/.../589183" target="_blank" rel="noopener">94.16%</a>
+            </td>
+          </tr>
+          <tr>
+            <td>3.14</td>
+            <td class="status-pass"><a href="https://rheemmanufacturing.jamacloud.com/.../555071" target="_blank" rel="noopener">83.33%</a></td>
+            <td class="status-pass"><a href="https://rheemmanufacturing.jamacloud.com/.../531337" target="_blank" rel="noopener">86.32%</a></td>
+          </tr>
+          <tr>
+            <td>3.13.1</td>
+            <td class="status-na">N/A</td>
+            <td class="status-pass"><a href="https://rheemmanufacturing.jamacloud.com/.../540344" target="_blank" rel="noopener">84.72%</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Contractor — JAMA Pass %</h2>
+      <!-- Canvas for Chart.js rendering -->
+      <canvas id="jamaChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <h2 class="section-title">Jenkins Builds</h2>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       BOTTOM ROW: Jenkins builds table + Jenkins trend chart
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Recent Runs</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Last Updated</th>
+            <th>Android Pass %</th>
+            <th>iOS Pass %</th>
+            <th>Link</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK DATA — replace with Jenkins API results once live #}
+          <tr>
+            <td>2025-09-12</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/.../15/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/.../15/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-11</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/.../2/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/.../2/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-09-10</td>
+            <td></td><td></td>
+            <td><a href="http://10.39.10.56:8080/.../1/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/.../1/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <!-- more rows truncated for brevity -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Contractor — Jenkins Pass % over Time</h2>
+      <canvas id="jenkinsChart" height="260"></canvas>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!-- Chart.js + Luxon adapter (used for time-series charts) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!-- Shared config + API wrapper -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!-- Page-specific Contractor logic -->
+  <script src="{{ url_for('static', filename='js/pages/contractor.js') }}" defer></script>
+{% endblock %}

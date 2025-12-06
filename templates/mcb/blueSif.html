@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Blue Sif · Modular Control Boards · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  {# Breadcrumbs use global styles from static/css/main.css #}
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('modular_boards') }}">Modular Control Boards</a>
+    <span>/</span>
+    <span class="current">Blue Sif</span>
+  </nav>
+
+  <!--
+    Page header (shared pattern across dashboards)
+    - Keep markup consistent for styling/behavior reuse.
+  -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <!-- Section title specific to this app/page -->
+  <h2 class="section-title">Blue Sif – Manual Test Pass % (by Release)</h2>
+
+  <!--
+    Layout:
+    - .grid-2 is a 2-column responsive grid (see main.css).
+    - LEFT: tabular data (currently MOCKED).
+    - RIGHT: Chart.js line chart. JS lives in static/js/pages/bluesif.js.
+      ⚠️ When wiring to real APIs, the page JS should fetch real data and
+         update the table + chart (see comments below).
+  -->
+  <section class="grid-2">
+    <!--
+      LEFT: Tables (stack container used for consistency even if there’s one table)
+      MOCK DATA SECTION:
+      - These rows are static placeholders for manual verification.
+      - Replace with dynamic rendering (from API) when backend endpoints are ready.
+      - Typical shape to target (example): [{ release_id, pass_pct }, ...]
+        Then render rows via Jinja (server-side) or JS (client-side).
+    -->
+    <div class="stack">
+      <div class="card">
+        <h2 class="card-title">Manual Test Results</h2>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Release ID</th>
+              <th>Manual Test Pass %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- MOCK: static examples copied from the original page -->
+            <tr>
+              <td>RH-REMM-00-07-05</td>
+              <td class="status-pass">93.02</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-04</td>
+              <td class="status-pass">94.15</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-03</td>
+              <td class="status-pass">92.31</td>
+            </tr>
+            <!--
+                TODO (REAL API):
+              - Replace the static <tr> rows above with dynamic rendering.
+            -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!--
+      RIGHT: Chart area
+      - The canvas ID `jenkinsChart` is read by static/js/pages/bluesif.js.
+      - The page script is responsible for calling the API (mock ⇢ real),
+        normalizing the response shape, and drawing the chart.
+      ✅ TODO (REAL API):
+      - Point bluesif.js to the real endpoint once available, e.g.:
+          GET /api/mcb/bluesif/trend  → { labels: [...], datasets: [...] }
+        or reuse the compat routes if already exposed.
+    -->
+    <div class="card">
+      <h2 class="card-title">Blue Sif — Pass % Across Releases</h2>
+      <canvas id="jenkinsChart" height="320"></canvas>
+    </div>
+  </section>
+</div>
+
+
+<!--
+  Inline helper for simple vertical stacking (page-local).
+  Core layout/visual styles live in static/css/main.css.
+-->
+<style>.stack{display:grid;gap:16px}</style>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!--
+    Vendor libs:
+    - Chart.js is required for line/bar charts.
+    - Luxon + chartjs-adapter-luxon if you later switch to time series axes.
+    Keep these only on pages that render charts to avoid extra weight.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!--
+    App config + API helper:
+    - window.__API_BASE__ is defined in config.js (points to FastAPI origin).
+    - api.js has thin wrappers for fetch + JSON normalization.
+    NOTE: You can bypass api.js and call fetch() directly in page scripts if preferred.
+  -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!--
+    Page-specific wiring:
+    - bluesif.js:
+      • Reads the `#jenkinsChart` canvas.
+      • (MOCK) currently may use compat endpoints or static data.
+      • (REAL) update request URL to real API once available and keep
+        the same output shape expected by the chart.
+  -->
+  <script src="{{ url_for('static', filename='js/pages/bluesif.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Tromso · Modular Control Boards · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumbs: keep structure consistent with other pages for UX + CSS reuse -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('modular_boards') }}">Modular Control Boards</a>
+    <span>/</span>
+    <span class="current">Tromso</span>
+  </nav>
+
+  <!-- Standard page header used across dashboards -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <!-- Section label for this app -->
+  <h2 class="section-title">Tromso – Manual Test Pass % (by Release)</h2>
+
+  <!-- Two-column layout: left = table(s), right = chart -->
+  <section class="grid-2">
+    <!-- LEFT COLUMN: Stack wrapper allows multiple cards if you add more tables later -->
+    <div class="stack">
+      <div class="card">
+        <h2 class="card-title">Manual Test Results</h2>
+
+        <!-- TABLE: matches global .data styles in main.css -->
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Release ID</th>
+              <th>Manual Test Pass %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ========================= MOCK DATA ========================= -->
+            <tr>
+              <td>RH-REMM-00-07-05</td>
+              <td class="status-pass">93.02</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-04</td>
+              <td class="status-pass">94.15</td>
+            </tr>
+            <tr>
+              <td>RH-REMM-00-07-03</td>
+              <td class="status-pass">92.31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Chart card (Chart.js driven by page JS) -->
+    <div class="card">
+      <h2 class="card-title">Tromso — Pass % Across Releases</h2>
+      <!-- The canvas ID is consumed by static/js/pages/tromso.js -->
+      <canvas id="jenkinsChart" height="320"></canvas>
+      
+    </div>
+  </section>
+</div>
+
+<!-- Local page-only style helper: non-blocking and tiny -->
+<style>
+  /* Small layout helper for stacked cards on the left column */
+  .stack { display: grid; gap: 16px; }
+</style>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!-- Chart.js + time adapters
+       Keep versions aligned with other pages to avoid bundle mismatch -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!-- Shared config & API helper (reads window.__API_BASE__) -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!-- Page wiring (draws the chart; safe if backend still returns mock data) -->
+  <script src="{{ url_for('static', filename='js/pages/tromso.js') }}" defer></script>
+{% endblock %}

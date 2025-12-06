@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}EcoNet · Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb navigation -->
+  <nav class="breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('apps') }}">Apps</a>
+    <span>/</span>
+    <span class="current">EcoNet</span>
+  </nav>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <h1>Test Execution Dashboard</h1>
+  </header>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       JAMA SECTION: static (mock) table + chart canvas
+       [REAL API - TODO]: frontend JS (econet.js) swaps mock rows for live data
+       from /econet/jama/table and draws line chart from /econet/jama/trend.
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <div class="card">
+      <h2 class="card-title">JAMA Results</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Release ID</th>
+            <th>iOS (Jama)</th>
+            <th>Android (Jama)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK ROWS — replace by JS once Jama API integration is wired #}
+          <tr>
+            <td>6.12.0</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/749044/testRuns?projectId=276" target="_blank" rel="noopener">85.49%</a>
+            </td>
+            <td class="status-na">N/A</td>
+          </tr>
+          <tr>
+            <td>6.12</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/729555/testRuns?projectId=276" target="_blank" rel="noopener">82.28%</a>
+            </td>
+            <td class="status-fail">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/729929/testRuns?projectId=276" target="_blank" rel="noopener">1.34%</a>
+            </td>
+          </tr>
+          <tr>
+            <td>6.11</td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/680867/testRuns?projectId=276" target="_blank" rel="noopener">89.30%</a>
+            </td>
+            <td class="status-pass">
+              <a href="https://rheemmanufacturing.jamacloud.com/perspective.req#/testPlans/681134/testRuns?projectId=276" target="_blank" rel="noopener">84.12%</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">JAMA Pass % (Line)</h2>
+      <!-- Canvas for Chart.js; econet.js expects id="jamaChart" -->
+      <canvas id="jamaChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       JENKINS SECTION: static (mock) table + chart canvas
+       [REAL API - TODO]: econet.js swaps rows with /econet/jenkins/table
+       and renders trend chart from /econet/jenkins/trend.
+       ────────────────────────────────────────────────────────────── -->
+  <section class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Jenkins Builds</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Last Updated</th>
+            <th>Android Pass %</th>
+            <th>iOS Pass %</th>
+            <th>Link</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# MOCK ROWS — replaced by JS once Jenkins integration is live #}
+          <tr>
+            <td>2025-07-31</td>
+            <td class="status-pass">88.00%</td>
+            <td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/48/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/48/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-07-30</td>
+            <td></td>
+            <td class="status-fail">0.00%</td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Smoke_Staging/job/Econet_Ios/94/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Smoke_Staging/job/Econet_Ios/94/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-07-30</td>
+            <td class="status-warn">48.00%</td>
+            <td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/47/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/47/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-07-29</td>
+            <td></td>
+            <td class="status-fail">0.00%</td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Smoke_Staging/job/Econet_Ios/93/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Smoke_Staging/job/Econet_Ios/93/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+          <tr>
+            <td>2025-07-29</td>
+            <td class="status-pass">88.00%</td>
+            <td></td>
+            <td><a href="http://10.39.10.56:8080/job/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/46/allure" target="_blank" rel="noopener">View Report</a></td>
+            <td><a href="https://my-html-storage.s3.amazonaws.com/Mobile-Automation/job/Smoke_Staging/job/EcoNet_Android/46/index.html" target="_blank" rel="noopener">View Report</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Jenkins Pass % over Time</h2>
+      <!-- Canvas for Chart.js; econet.js expects id="jenkinsChart" -->
+      <canvas id="jenkinsChart" height="260"></canvas>
+    </div>
+  </section>
+</div>
+
+<!-- Vendor scripts (Chart.js + time adapters)  -->
+<script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block vendor_scripts %}
+  <!-- Chart.js + time adapters (shared include for chart pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@^3.0.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1.0.0"></script>
+{% endblock %}
+
+{% block page_scripts %}
+  <!-- Shared config + API helper -->
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+  <!-- Page-specific wiring (fetches JAMA/Jenkins data and draws charts) -->
+  <script src="{{ url_for('static', filename='js/pages/econet.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-4">
+  <!-- KPI strip (optional, can remove if you want only cards) -->
+  <div class="row g-3 text-center">
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white border rounded shadow-sm">
+        <div class="text-muted">Total Test Runs</div>
+        <div class="fs-3 fw-bold" id="kpi-runs">—</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white border rounded shadow-sm">
+        <div class="text-muted">Pass Rate</div>
+        <div class="fs-3 fw-bold" id="kpi-pass">—</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white border rounded shadow-sm">
+        <div class="text-muted">Active Suites</div>
+        <div class="fs-3 fw-bold" id="kpi-suites">—</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white border rounded shadow-sm">
+        <div class="text-muted">Open Defects</div>
+        <div class="fs-3 fw-bold" id="kpi-defects">—</div>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Dashboards -->
+  <h5 class="mt-4 mb-2">Dashboards</h5>
+  <div class="fc-grid">
+
+    <!-- Apps -->
+    <div class="fc-card">
+      <span class="fc-arrow">›</span>
+      <div class="fc-title">
+        <span class="fc-title-text">Apps</span>
+      </div>
+      <ul class="fc-submenu">
+        <li><a href="{{ url_for('econet') }}">EcoNet</a></li>
+        <li><a href="{{ url_for('contractor') }}">Contractor</a></li>
+        <li><a href="{{ url_for('friedrich') }}">Friedrich</a></li>
+      </ul>
+    </div>
+
+    <!-- TVM -->
+    <div class="fc-card">
+      <span class="fc-arrow">›</span>
+      <div class="fc-title">
+        <a class="fc-title-link" href="{{ url_for('tvm') }}">TVM</a>
+      </div>
+    </div>
+
+    <!-- E2E Smoke Prod -->
+    <div class="fc-card">
+      <span class="fc-arrow">›</span>
+      <div class="fc-title">
+        <span class="fc-title-text">E2E Smoke Prod</span>
+      </div>
+      <ul class="fc-submenu">
+        <li><a href="{{ url_for('gen5') }}">Gen5</a></li>
+        <li><a href="{{ url_for('single_thermostat') }}">Single Thermostat</a></li>
+        <li><a href="{{ url_for('triton') }}">Triton</a></li>
+        <li><a href="{{ url_for('gladiator') }}">Gladiator</a></li>
+        <li><a href="{{ url_for('ikonic') }}">Ikonic</a></li>
+        <li><a href="{{ url_for('yellowstone') }}">Yellowstone</a></li>
+        <li><a href="{{ url_for('zone_thermostat') }}">Zone Thermostat</a></li>
+      </ul>
+    </div>
+
+    <!-- Modular Control Boards -->
+    <div class="fc-card">
+      <span class="fc-arrow">›</span>
+      <div class="fc-title">
+        <span class="fc-title-text">Modular Control Board</span>
+      </div>
+      <ul class="fc-submenu">
+        <li><a href="{{ url_for('tromso') }}">Tromso</a></li>
+        <li><a href="{{ url_for('bluesif') }}">Blue Sif</a></li>
+        <li><a href="{{ url_for('gota') }}">Gota</a></li>
+      </ul>
+    </div>
+
+    <!-- Water Heater Products (coming soon) -->
+    <div class="fc-card fc-muted">
+      <div class="fc-title">Water Heater Products</div>
+      <span class="fc-badge">Coming soon</span>
+    </div>
+
+    <!-- HVAC Products (coming soon) -->
+    <div class="fc-card fc-muted">
+      <div class="fc-title">HVAC Products</div>
+      <span class="fc-badge">Coming soon</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // mock numbers (replace with Jinja later)
+  const mock = { runs: 124, pass: "92.4%", suites: 17, defects: 6 };
+  document.getElementById("kpi-runs").textContent   = mock.runs;
+  document.getElementById("kpi-pass").textContent   = mock.pass;
+  document.getElementById("kpi-suites").textContent = mock.suites;
+  document.getElementById("kpi-defects").textContent= mock.defects;
+</script>
+
+{% endblock %}
